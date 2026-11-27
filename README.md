@@ -10,15 +10,15 @@
 
 ## 一、安装
 
-插件目录：`/workspace/DSH/wecom-cli-plugin`。用 **`file:`** 方式装进 profile（见下方说明）。
+插件目录：`/workspace/DSH/dsh-wecom-cli`。用 **`file:`** 方式装进 profile（见下方说明）。
 
-在 GUI 里：**侧栏 → 插件 → 从本地安装 → 填入** `/workspace/DSH/wecom-cli-plugin`。
+在 GUI 里：**侧栏 → 插件 → 从本地安装 → 填入** `/workspace/DSH/dsh-wecom-cli`。
 
 或命令行（在 DSH profile 目录执行）：
 
 ```bash
 cd /data/dsh/profiles/web
-pnpm add file:/workspace/DSH/wecom-cli-plugin
+pnpm add file:/workspace/DSH/dsh-wecom-cli
 ```
 
 装好后刷新页面，**设置 → 企微机器人消息推送** 就能看到管理界面。
@@ -30,7 +30,7 @@ pnpm add file:/workspace/DSH/wecom-cli-plugin
 >
 > 代价：`file:` 会在 profile 里落一份副本（可能是硬链也可能是复制，取决于 pnpm
 > 的 import method），**新增文件不会自动出现**。所以改完源码要重装：
-> 插件页卸载再装，或 `pnpm remove dsh-wecom-cli && pnpm add file:/workspace/DSH/wecom-cli-plugin`。
+> 插件页卸载再装，或 `pnpm remove dsh-wecom-cli && pnpm add file:/workspace/DSH/dsh-wecom-cli`。
 
 > ⚠️ **Host 侧代码改动要重启 Host 进程**
 > `lib/index.js`（Host 面）改完，光卸载重装不够 —— ESM 模块已在进程内求值过，
@@ -137,7 +137,7 @@ CLI 进程会一直等你扫码（最长 5 分钟）。设置页点「取消」�
 ## 七、目录结构
 
 ```
-wecom-cli-plugin/
+dsh-wecom-cli/
 ├── lib/
 │   ├── index.js        # Host 面：路由、RobotStore、CLI 执行、工具、技能注册
 │   └── client.js       # 设置页（手写 __ModuleLoader__ 工厂，只依赖 react）
@@ -156,7 +156,7 @@ wecom-cli-plugin/
 ## 八、自测
 
 ```bash
-cd /workspace/DSH/wecom-cli-plugin
+cd /workspace/DSH/dsh-wecom-cli
 pnpm install                   # 自测需要先把 @wecom/cli 依赖装好
 node test/harness.mjs          # 62 项：路由、存储、工具、技能注册、路径校验、登录生命周期
 node test/client-harness.mjs   # 14 项：客户端导出面与 slot 注册
