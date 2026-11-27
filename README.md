@@ -169,3 +169,5 @@ node test/client-harness.mjs   # 14 项：客户端导出面与 slot 注册
 ## 九、许可
 
 本插件封装官方 [wecom-cli](https://github.com/WecomTeam/wecom-cli)，随包分发其 15 个技能；CLI 二进制由 npm 安装时下载（同属官方发布物）。原项目许可见 [LICENSE](https://github.com/WecomTeam/wecom-cli/blob/main/LICENSE)。
+
+test
