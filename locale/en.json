@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "WeCom Bot Message Push",
+    "description": "Hosts the official wecom-cli 1.3.4: add and manage multiple WeCom bots from the settings page, each with a configurable credential directory (defaults to $DSH_HOME/wecom-cli/robots/<id>/) while the plugin maintains the working directory automatically. The CLI is downloaded from npm at install time and the 15 official skills ship with the plugin. Exposes wecom_cli_list / wecom_cli_run / wecom_cli_status so the model can proactively push text, Markdown, images, or files to a direct chat or group chat."
+  }
+}

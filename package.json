@@ -1,0 +1,46 @@
+{
+  "name": "dsh-wecom-cli",
+  "version": "1.3.4",
+  "private": true,
+  "type": "module",
+  "main": "lib/index.js",
+  "description": "企微机器人消息推送：托管官方 wecom-cli 1.3.4，设置界面管理多个企业微信机器人，每个机器人一个可配置的凭证保存目录，工作目录由插件自动维护，CLI 由包管理器在安装时从 npm 下载，15 个官方技能随包分发。",
+  "exports": {
+    ".": {
+      "default": "./lib/index.js"
+    },
+    "./client": "./lib/client.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./locale/*.json": "./locale/*.json",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "locale",
+    "skills",
+    "cordis.patch.yml",
+    "README.md"
+  ],
+  "dependencies": {
+    "@wecom/cli": "1.3.4"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-settings",
+        "@deepseek-ai/dsh-client-connection"
+      ]
+    },
+    "compat": {
+      "note": "使用 DSH 内部契约（connection.fetch.register / settings.section slot / subprocess.spawn / skills.register / systemPrompt.context），DSH 大版本升级后可能失效。"
+    }
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

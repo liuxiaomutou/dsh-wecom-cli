@@ -1,0 +1,8 @@
+# 本地安装依赖（插件安装时会由 pnpm 重新拉取）
+node_modules/
+
+# 本地自测生成的锁文件（插件以 file: 装进 profile，由 profile 的 lock 决定版本）
+pnpm-lock.yaml
+
+*.log
+.DS_Store
