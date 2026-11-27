@@ -166,6 +166,24 @@ node test/client-harness.mjs   # 14 项：客户端导出面与 slot 注册
 
 ---
 
-## 九、许可
+## 九、git 仓库
+
+源码仓库：https://git.jianxiao.net/liuxiaomu/dsh-wecom-cli
+
+```bash
+cd /workspace/DSH/dsh-wecom-cli
+git status          # 看改动
+git add -A
+git commit -m "..."
+git push            # 推到 origin/main
+```
+
+仓库本地已写入 `user.name` / `user.email` 与
+`credential.helper = store --file=/workspace/DSH/.secrets/git-credentials`，
+因此在本目录执行 `git` 不需要额外环境变量。凭据文件权限 600，不在仓库内。
+
+---
+
+## 十、许可
 
 本插件封装官方 [wecom-cli](https://github.com/WecomTeam/wecom-cli)，随包分发其 15 个技能；CLI 二进制由 npm 安装时下载（同属官方发布物）。原项目许可见 [LICENSE](https://github.com/WecomTeam/wecom-cli/blob/main/LICENSE)。
