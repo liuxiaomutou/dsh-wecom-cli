@@ -35,11 +35,21 @@ credentials.enc     # Bot 信息 + Bearer token（加密）
 
 **备份 = 复制整个目录；迁移 = 把目录拷到新机器同路径。** 两个文件必须一起走。
 
-工作目录不用管 —— 插件会自动分配 `$DSH_HOME/wecom-cli/work/<机器人 id>/` 并维护它。
+工作目录不用配 —— 执行命令时**默认用调用方 agent 的当前工作目录**，可以直接写相对路径。
 
-> **为什么不让你配工作目录？**
+> **为什么不能是凭证目录？**
 > wecom-cli 把凭证目录整棵列进了文件沙箱的拒绝清单，目录里的业务文件读写一律被拒（报 `893006`）。
-> 所以工作目录必须跟凭证目录分开，由插件固定，你就不必操心这个坑。
+> 所以 cwd 绝不能等于或位于凭证目录之内。
+
+三种情况插件会自动回退到 `$DSH_HOME/wecom-cli/work/<机器人 id>/`：
+
+| 情况 | 原因 |
+| --- | --- |
+| 调用没有关联会话（定时任务、内部调用） | 拿不到 cwd |
+| 调用方 cwd 落在该机器人的凭证目录内 | 会撞上 `893006` |
+| 调用方 cwd 已不存在 | spawn 会直接失败 |
+
+到底用了哪个目录，`wecom_cli_run` 的返回里 `cwd` / `cwdSource`（`caller` 或 `work-dir`）会告诉你，回退时还带一个 `cwdFallbackReason`。
 
 ---
 
@@ -51,9 +61,9 @@ credentials.enc     # Bot 信息 + Bearer token（加密）
 | `wecom_cli_run` | 以某机器人身份执行命令，如 `["message","send",...]` |
 | `wecom_cli_status` | 逐个探测授权状态 |
 
-`wecom_cli_run` 自动带上凭证目录与工作目录，模型不用拼环境变量。`auth` 子命令被拦住 —— 授权只能在设置页做。
+`wecom_cli_run` 自动带上凭证目录与 cwd（默认跟随调用方的工作目录），模型不用拼环境变量。`auth` 子命令被拦住 —— 授权只能在设置页做。
 
-⚠️ wecom-cli 只允许在**工作目录**和 `/tmp` 里读写业务文件，其它路径会被拒。上传图片、文件时请先把文件放进工作目录。
+⚠️ wecom-cli 只允许在 **cwd** 和 `/tmp` 里读写业务文件，其它路径会被拒。上传图片、文件时用调用方工作目录里的相对路径即可。
 
 ---
 
@@ -89,6 +99,7 @@ cd dsh-wecom-cli
 pnpm install
 node test/harness.mjs          # 62 项：路由、存储、工具、技能、登录生命周期
 node test/client-harness.mjs   # 14 项：设置页注册面
+node test/cwd.mjs              # 17 项：cwd 跟随与回退分支
 ```
 
 本机装来调试用 `file:`（`link:` 不会装依赖，CLI 会缺）：
@@ -105,7 +116,7 @@ lib/index.js        # Host 面：路由、存储、CLI 执行、工具、技能�
 lib/client.js       # 设置页（手写 __ModuleLoader__ 工厂，只依赖 react）
 skills/             # 15 个官方技能
 locale/             # 插件页显示名（zh.json / en.json）
-test/               # 两套自测
+test/               # 三套自测
 ```
 
 ---
