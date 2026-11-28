@@ -111,11 +111,21 @@ pnpm add file:/path/to/dsh-wecom-cli
 
 改完源码要重装；改 `lib/index.js`（Host 面）还需重启 `dsh web` —— ESM 已求值过，同 URL 不会重新加载。改 `lib/client.js` 只要重装后刷新页面。
 
+### 推送
+
+```bash
+./scripts/push.sh              # 自动选可用入口（默认先 8043，失败转 443）
+PREFER=443 ./scripts/push.sh   # 反过来
+```
+
+自建 Gitea 有两个入口，可用性会来回切换，所以不写死：脚本先探测仓库页（不带 `.git`，Gitea 对 `.git` 边的响应不稳），谁通用谁，一个失败就换另一个。凭据在 `~/.secrets/git-credentials` 里两条都存了（`git.jianxiao.net` 与 `git.jianxiao.net:8043`），不需要临时塞 token。
+
 ```
 lib/index.js        # Host 面：路由、存储、CLI 执行、工具、技能注册
 lib/client.js       # 设置页（手写 __ModuleLoader__ 工厂，只依赖 react）
 skills/             # 15 个官方技能
 locale/             # 插件页显示名（zh.json / en.json）
+scripts/push.sh     # 双入口自动切换推送
 test/               # 三套自测
 ```
 
