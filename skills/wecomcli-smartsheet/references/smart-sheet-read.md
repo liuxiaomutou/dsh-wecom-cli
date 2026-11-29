@@ -191,7 +191,7 @@ wecom-cli smartsheet records query --docid '<docid>' --sql 'SELECT RECORD_ID, `<
 | `select` | string[] 或 null | `["标签2","标签1"]`                                  | 直接返回选项文本数组，顺序以服务端返回为准 |
 | `user` | object[] 或 null | `[{"corp_name":"xx","id":"xxxx","name":"xxxx"}]` | 始终按数组返回；单人/多人由字段属性区分；对象内通常包含 `id`、`name`、`corp_name`；展示给用户用 `name`，不要暴露 `id` |
 | `created_user` / `modified_user` | string | `"zhangsan(张三)"`                                 | 系统字段，返回姓名字符串，不是数组或对象 |
-| `image` / `attachment` | string[] 或 null | `["样例图.jpg"]`                                    | 查询结果只给图片名/文件名数组，不是媒体下载 URL。（需要下载附件时，必须先完整阅读 `references/smart-sheet-file-download.md`，再按其中说明执行下载） |
+| `image` / `attachment` | string[] 或 null | `["样例图.jpg"]`                                    | 查询结果只给图片名/文件名数组，不是媒体下载 URL。（**CLI 无下载能力**：`smartsheet images/files` 只有 `upload` 没有 `download`，查询结果也不含 `media_id`，因此拿不到附件内容。需要附件时让用户在企业微信客户端里打开该记录的附件字段自取，禁止编造附件内容。反向的「往记录里塞图片/文件」可以走 `smartsheet images upload` / `smartsheet files upload`，先上传换到 URL 再写入字段） |
 | `ww_group` | string 或 null | `"未命名群聊"`                                        | 查询结果返回群聊名称字符串；未填返回 `null` |
 | `location` | string 或 null | `"示例地区名"`                                        | 查询结果返回地址文本；未填返回 `null` |
 | `lookup` | 被引用字段的查询值数组或 null | `["这是一个纯文本"]`                                    | 查找引用会展开为引用字段值的数组；数组元素类型跟源字段在 `records query` 中的查询值形态一致；无引用值返回 `null` |

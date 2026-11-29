@@ -87,9 +87,21 @@ metadata:
 | 给单元格/行/列填色、着色、染色、标红、标黄、标绿、高亮、加底色、做条件格式 | `references/smart-sheet-edit.md` + `references/smart-sheet-read.md` + `references/smart-sheet-view-types.md` | 这是对智能表格本体的写操作，不是 Markdown 样式、不是回复里的加粗或 emoji |
 | 新增、修改或删除视图 | `references/smart-sheet-edit.md` + `references/smart-sheet-read.md` + `references/smart-sheet-view-types.md` | 包括视图类型、过滤、排序、分组、冻结列、隐藏字段、统计与列宽 |
 | 新增、修改或删除图表 | `references/smart-sheet-edit.md` + `references/smart-sheet-read.md` + `references/smart-sheet-chart-types.md` | 操作仪表盘图表前后均需读取验证 |
+| 往记录里写图片/附件（`image` / `attachment` 字段） | `references/smart-sheet-edit.md` §记录操作「图片 / 附件字段的写入」 | 先用 `smartsheet images upload` / `files upload` 换 url，再写入字段 |
 | 涉及公式字段 | `references/smart-sheet-read.md` + `references/smart-sheet-edit.md` + `references/smart-sheet-formula.md` | 先读取字段与现有值，再处理公式字段 |
-| 用户从零开始建表，需要参考模版结构和字段设计 | `assets/templates/README.md` | 常用智能表格模版 |
+| 用户从零开始建表，需要参考模版结构和字段设计 | `assets/templates/README.md` + 该索引里选中的那一份分类模版 | 20 套业务模版，含字段定义与仪表盘配置 |
 | 文件级操作 | `references/common.md` | 如新建表格、导入表格、搜索表格、添加成员、设置加入规则等非内容级操作 |
+
+## 从零建表：先选模版
+
+用户要「建一个 XX 管理的表」但没有给出具体字段时，**不要凭记忆编字段**，先读模版：
+
+1. 读 `assets/templates/README.md`——20 套分类索引 + 「常见场景推荐」对照表
+2. 按用户场景命中一份分类模版（如项目管理 → `project_management.md`），**只读那一份**
+3. 从模版里取「包含表格模版」清单与字段定义，选出最贴近的那张表
+4. 按 `references/smart-sheet-edit.md` 的接口落地创建；字段类型取值查 `references/smart-sheet-field-types.md`
+
+模版里的字段名、字段类型、选项值、仪表盘配置都可以直接用，不必再自造。用户明确给出字段时跳过模版，按用户说的做。
 
 ## 跨技能依赖
 

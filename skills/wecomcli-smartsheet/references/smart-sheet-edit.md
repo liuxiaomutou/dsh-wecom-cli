@@ -356,6 +356,26 @@ wecom-cli smartsheet records delete --json '{"docid": "<docid>", "sheet_title": 
 
 仅新增和更新记录使用该兜底。删除记录、结构操作、参数错误、字段错误、文档不存在等场景不应切换 Webhook。Webhook 更新还受额外限制：只能更新此前通过 Webhook 写入的记录，不能更新人工创建或通过普通接口创建的记录。
 
+#### 图片 / 附件字段的写入：先 upload 换 url
+
+`image` / `attachment` 类型字段不能直接塞本地路径，必须先上传到该文档拿到 `url`，再把 `url` 写进字段值。
+
+```bash
+# 图片字段用 images upload；其他附件用 files upload（两者接口同构）
+wecom-cli smartsheet images upload --json '{"docid": "<docid>", "file_path": "<本地绝对路径>"}'
+# 返回 {"url": "<上传后的文件 url>"}
+```
+
+| 参数 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- |
+| `docid` | string | 是 | 目标文档的 docid 或 url |
+| `file_path` | string | 二选一 | 本地文件路径，由框架读取内容上传 |
+| `media_id` | string | 二选一 | 已有 media_id（框架自动解码为 cosid）；与 `file_path` 互斥 |
+
+拿到 `url` 后按 `references/smart-sheet-record-values.md` 里图片/附件字段的形态写入记录。
+
+> ⚠️ **只有 upload，没有 download**。`smartsheet images/files` 均无下载子命令，读取记录时 `image` / `attachment` 只返回文件名数组、不含 `media_id`，因此**无法通过 CLI 取回附件内容** —— 需要附件时请用户在企业微信客户端里打开对应记录自取。
+
 ### 四、视图操作（smartsheet views add / update / delete）
 
 根据文档 ID 和工作表 ID，新建、更新、删除视图，以及调整列宽。
