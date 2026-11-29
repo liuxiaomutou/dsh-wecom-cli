@@ -111,6 +111,10 @@ pnpm add file:/path/to/dsh-wecom-cli
 
 改完源码要重装；改 `lib/index.js`（Host 面）还需重启 `dsh web` —— ESM 已求值过，同 URL 不会重新加载。改 `lib/client.js` 只要重装后刷新页面。
 
+### 跟进上游
+
+技能与 CLI 都来自官方仓库，来源、同步检查方法与本仓库的本地修正都记在 [UPSTREAM.md](UPSTREAM.md)。升级前先看它。
+
 ### 推送
 
 ```bash
