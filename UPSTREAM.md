@@ -53,6 +53,17 @@ head -80 wc-probe/CHANGELOG.md
 - **1.3.0 移除文件路径模糊纠错**——路径不存在就直接报错，不会自动纠正到相似文件。
 - **1.3.1 起支持 `WECOM_CLI_ACCESS_TOKEN`**——直接指定 Bearer token，优先于 `credentials.enc`；该来源不配套 bot 凭据，token 过期（`853004`）时不静默刷新。
 
+## 版本号约定
+
+两个版本号相互独立，不要混：
+
+| 版本 | 含义 | 看哪里 |
+| --- | --- | --- |
+| **2.0.0** | 本插件（dsh-wecom-cli）的版本 | `package.json` |
+| **1.3.4** | 官方 CLI（@wecom/cli）的版本 | `package.json` 的 `dependencies` |
+
+插件版本跟 CLI 版本是两条线：CLI 升级只改 `dependencies`，插件自身改动才动 `version`。设置页底部会同时显示「插件：x.y.z」与「CLI：x.y.z」，`wecom_cli_list` 返回 `pluginVersion` 与 `cliVersion` 两个字段。
+
 ## 升级流程
 
 1. 同步技能（上面的 diff）

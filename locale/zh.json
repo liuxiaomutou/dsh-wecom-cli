@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "企微机器人消息推送",
-    "description": "托管官方 wecom-cli 1.3.4：在设置界面添加和管理多个企业微信机器人，每个机器人一个可配置的凭证保存目录（默认 $DSH_HOME/wecom-cli/robots/<id>/），工作目录由插件自动维护，CLI 在安装时从 npm 下载，15 个官方技能随插件分发。给模型提供 wecom_cli_list / wecom_cli_run / wecom_cli_status 三个工具，可用于主动向单聊或群聊推送文本、Markdown、图片、文件等消息。"
+    "description": "托管官方 wecom-cli 1.3.4：在设置界面添加和管理多个企业微信机器人，每个机器人一个可配置的凭证保存目录（默认 $DSH_HOME/wecom-cli/robots/<id>/）。执行命令时工作目录默认跟随调用方 agent 的当前工作目录，不可用时回退到插件自管目录。CLI 在安装时从 npm 下载，15 个官方技能随插件分发。给模型提供 wecom_cli_list / wecom_cli_run / wecom_cli_status 三个工具，可用于主动向单聊或群聊推送文本、Markdown、图片、文件等消息。"
   }
 }
